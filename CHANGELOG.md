@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- A target of the audit can be a folder: `audit-cli.mjs pages --type list` audits every HTML file in it and its subfolders, also with `--states`, `--checks` and `--consistency`. PowerShell and cmd do not expand `pages/*.html`, so on Windows every page had to be typed out (#206).
+
 ### Fixed
 
 - The `AppShell` example follows the screen width: the full sidebar from 1024px, the 56px rail from 768px, and below that a menu button that opens the navigation over the page. The menu keeps focus inside and closes on Esc or when a link is chosen (#138).
