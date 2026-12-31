@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - The source scan reads Angular bindings such as `[src]`, `(click)`, `[(ngModel)]`, `*ngFor` and `#ref` in an inline template (`` template: `…` ``). It skipped every element that had one, so an icon button with `(click)` and no name was not reported (#204).
+- The source scan reports icon buttons without a name from PrimeVue, PrimeReact, PrimeNG, Mantine and Quasar: `<Button icon="pi pi-pencil" />`, `<p-button icon="…" />`, `<ActionIcon>` and `<q-btn icon="…" />`. Projects with these libraries can see new errors (#203).
 - In `audit.js`, a Back link beside the page title no longer hides the filled actions on the same row from `single-primary-action` (#208).
 - `audit.js` 0.10.0: `numeric-align` reads Turkish percentages, with the sign before the number (`%12,5`, `+%3,6`), as numbers (#218).
 - `audit.js` 0.10.0: `numeric-align` finds the column of a cell from `rowspan` and `colspan`. Numbers next to a merged group cell are no longer compared with the header of another column, and in a header with two rows, Net and Tax under Amount are checked (#151).
