@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The header is a table of its own, as in Element Plus. The pager below has no range, total or page size, and the pagination rule must report it. -->
+<meta name="audit-page-type" content="list">
+<meta name="audit-expect" content="pagination">
+<title>Orders</title>
+<style>
+  body { font: 14px/20px system-ui; margin: 24px; }
+  h1 { font-size: 20px; }
+  table { border-collapse: collapse; table-layout: fixed; width: 600px; font-variant-numeric: tabular-nums; }
+  th, td { height: 40px; padding: 0 12px; text-align: left; }
+  .num { text-align: right; }
+  .body { max-height: 400px; overflow-y: auto; width: 600px; }
+  button, select { font: inherit; height: 32px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Orders</h1>
+  <div class="grid">
+    <div class="header">
+      <table><thead><tr><th>Order</th><th>Customer</th><th class="num">Total</th></tr></thead></table>
+    </div>
+    <div class="body">
+      <table><tbody>
+        <tr><td>DH-1043</td><td>Minh Anh Trading</td><td class="num">1,250,000</td></tr>
+        <tr><td>DH-1044</td><td>Song Hong Foods</td><td class="num">820,000</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <nav aria-label="Pagination"><button>Previous</button> <button>Next</button></nav>
+</main>
+</body>
+</html>

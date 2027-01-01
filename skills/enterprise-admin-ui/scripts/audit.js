@@ -1043,7 +1043,7 @@
     for (const { cell, digits } of numbers) {
       total++;
       const s = ctx.style(digits.node.parentElement);
-      if (/tabular-nums/.test(s.fontVariantNumeric) || /tnum/.test(s.fontFeatureSettings)) continue;
+      if (/tabular-nums/.test(s.fontVariantNumeric) || /tnum/.test(s.fontFeatureSettings) || isMono(familyOf(s))) continue;
       nonTabular++;
       report(ctx, 'tabular-nums', 'error', tabMsg, cell, s.fontVariantNumeric, 'tabular-nums');
     }
@@ -1098,8 +1098,10 @@
   // A list with no pager (everything fits on one page, or rows are still loading) is not measured.
   function checkPagination(ctx) {
     if (ctx.opts.pageType !== 'list') return;
-    const table = Array.from(ctx.doc.querySelectorAll('table, [role="grid"], [role="table"], [role="treegrid"]')).find((t) => ctx.visible(t));
-    if (!table || !ctx.rows().some((r) => r.table === table)) return;
+    // The first table with rows: Element Plus, and Ant Design with a fixed header, draw the header as a table of its own.
+    const withRows = new Set(ctx.rows().map((r) => r.table));
+    const table = Array.from(ctx.doc.querySelectorAll('table, [role="grid"], [role="table"], [role="treegrid"]')).find((t) => ctx.visible(t) && withRows.has(t));
+    if (!table) return;
     // Only the table's own page area counts (not a site footer), and a pager in the table's <tfoot> counts (MUI's TableFooter).
     const scope = table.closest('main, [role="main"]') || ctx.doc.body;
     const tfoot = table.querySelector(':scope > tfoot');

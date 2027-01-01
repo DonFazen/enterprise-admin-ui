@@ -204,7 +204,7 @@ A rule can be wrong about your page. If so, please [report it](https://github.co
 ✗ Numbers in a table end at the right edge of their column, and so does the column's header. Then the digits line up, and a large amount looks large. Put `text-right` on the cell and on its header. Years, dates, phone numbers and codes such as `1043` are not treated as numbers. A column whose numbers share another right edge, because of a badge, a link's padding or an icon, passes too. The value of a select, such as a VAT rate, is the content of a field and is not measured. Totals count as well, in `<tfoot>` and in rows with a `colspan`; one below badges may end at the edge of its own cell. A count below a column of text, such as the people on a shift, is no total, unless the header is right-aligned. The header of a column is the lowest one above it, so with Amount over Net and Tax, those two are compared with their numbers.
 
 #### tabular-nums
-✗ Numbers in a table use digits of equal width, so that they line up. Put `tabular-nums` on the table.
+✗ Numbers in a table use digits of equal width, so that they line up. Put `tabular-nums` on the table. A monospace font passes too.
 
 #### table-above-fold
 ✗ On a list page at desktop widths, the first table starts within the first viewport (900 px by default). People open a list for its records, and KPI cards or a greeting push them away. Move the figures into the status tabs or one line of text. With `--type list` this is an error, without a type a warning, and other page types are not checked.
