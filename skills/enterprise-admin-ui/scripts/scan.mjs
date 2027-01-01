@@ -555,17 +555,26 @@ function elementRules(file, report) {
   }
 }
 
-const NAME_ATTRS = ['aria-label', 'aria-labelledby', 'title', 'label', 'tooltip', 'children', 'v-text', 'v-html', 'innerHTML', 'innerText', 'textContent', 'dangerouslySetInnerHTML', 'aria-hidden', 'asChild', 'as-child', 'v-tooltip'];
+const NAME_ATTRS = ['aria-label', 'aria-labelledby', 'title', 'label', 'tooltip', 'children', 'v-text', 'v-html', 'innerHTML', 'innerText', 'textContent', 'dangerouslySetInnerHTML', 'aria-hidden', 'asChild', 'as-child', 'v-tooltip', 'ariaLabel', 'pTooltip'];
+
+// An icon given as an attribute: <q-btn icon="delete" />.
+function hasIconAttr(el) {
+  const icon = attr(el, 'icon');
+  if (!icon) return false;
+  if (/^(?:el-button|v-btn|p-button|q-btn)$/.test(el.name) || attr(el, 'pButton')) return true;
+  // Many libraries have a Button. PrimeVue and PrimeReact take an icon class; <Button icon={<EditOutlined />} /> is Ant Design.
+  return el.name === 'Button' && /(?:^|[\s'"`])(?:pi|fa|mdi|bi|ti)-/.test(icon.value) && !icon.value.includes('<');
+}
 
 // An icon-only control nobody named. Anything that may carry a name (a spread, an expression, a tooltip around it, an
 // Ant Design icon, which names itself) counts as named.
 function isNameless(file, el, own) {
   const { text } = file;
-  const control = /^(?:button|Button|IconButton|el-button|a-button|v-btn)$/.test(el.name) || (/^(?:a|Link|NavLink|RouterLink|router-link)$/.test(el.name) && attr(el, 'href', 'to')) || staticValue(attr(el, 'role')) === 'button';
-  if (!control || !el.closed || hasSpread(el) || attr(el, ...NAME_ATTRS)) return false;
+  const control = /^(?:button|Button|IconButton|ActionIcon|el-button|a-button|v-btn|p-button|q-btn)$/.test(el.name) || (/^(?:a|Link|NavLink|RouterLink|router-link)$/.test(el.name) && attr(el, 'href', 'to')) || staticValue(attr(el, 'role')) === 'button';
+  if (!control || !el.closed || hasSpread(el) || attr(el, ...NAME_ATTRS) || el.attrs.some((a) => a.name.startsWith('v-tooltip.'))) return false;
   if (el.parent && /Tooltip/i.test(el.parent.name)) return false;
   const children = el.children.filter((c) => c.start >= el.openEnd);
-  if (!children.length) return /^(?:el-button|v-btn)$/.test(el.name) && Boolean(attr(el, 'icon')) && !own.words && !own.dynamic;
+  if (!children.length) return hasIconAttr(el) && !own.words && !own.dynamic;
   if (own.words || own.dynamic) return false;
   const named = (n) => {
     if (attr(n, 'aria-label', 'aria-labelledby', 'title', 'alt', 'label') || hasSpread(n)) return true;
@@ -574,7 +583,7 @@ function isNameless(file, el, own) {
     if ((t.words && !/^(?:style|defs)$/.test(n.name)) || t.dynamic) return true;
     return n.children.some(named);
   };
-  const isIcon = (n) => /^(?:svg|i|img)$/.test(n.name) || /Icon$|^Icon/.test(n.name) || file.iconNames.has(n.name) || (n.name === 'span' && classesOf(n).has(/icon|^fa|^mdi|^bi|^ti/)) || /^(?:el-icon|v-icon|mat-icon)$/.test(n.name);
+  const isIcon = (n) => /^(?:svg|i|img)$/.test(n.name) || /Icon$|^Icon/.test(n.name) || file.iconNames.has(n.name) || (n.name === 'span' && classesOf(n).has(/icon|^fa|^mdi|^bi|^ti/)) || /^(?:el-icon|v-icon|mat-icon|q-icon)$/.test(n.name);
   return children.every((c) => isIcon(c) && !named(c));
 }
 

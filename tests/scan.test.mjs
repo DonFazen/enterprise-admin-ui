@@ -104,6 +104,19 @@ const CASES = {
       ['a.html', '<button type="button"><svg aria-hidden="true"><path d="M0 0"/></svg></button>'],
       ['a.vue', '<template><el-button :icon="Edit" circle></el-button></template>'],
       ['a.tsx', '<a href="/help"><HelpIcon /></a>'],
+      // PrimeVue and PrimeReact
+      ['a.vue', '<template><Button icon="pi pi-pencil" outlined rounded @click="edit(order)" /></template>'],
+      ['a.vue', `<template><Button :icon="open ? 'pi pi-minus' : 'pi pi-plus'" text /></template>`],
+      ['a.tsx', '<Button icon="pi pi-trash" onClick={ask} />'],
+      // PrimeNG
+      ['a.component.html', '<p-button icon="pi pi-trash" severity="danger" />'],
+      ['a.component.html', '<p-button (onClick)="ask()"><i class="pi pi-trash"></i></p-button>'],
+      ['a.component.html', '<button pButton icon="pi pi-trash" (click)="ask()"></button>'],
+      // Mantine
+      ['a.tsx', "import { IconTrash } from '@tabler/icons-react'\n<ActionIcon variant=\"subtle\" onClick={() => remove(order)}><IconTrash size={16} /></ActionIcon>"],
+      // Quasar
+      ['a.vue', '<template><q-btn icon="delete" round flat @click="remove(order)" /></template>'],
+      ['a.vue', '<template><q-btn round><q-icon name="delete" /></q-btn></template>'],
     ],
     good: [
       ['a.tsx', '<Button size="icon" aria-label={`Delete order ${o.number}`}><TrashIcon /></Button>'],
@@ -115,6 +128,20 @@ const CASES = {
       ['a.tsx', "import { EditOutlined } from '@ant-design/icons'\n<Button><EditOutlined /></Button>"], // names itself "edit"
       ['a.html', '<button><svg role="img"><title>Edit order</title></svg></button>'],
       ['a.tsx', '<button><OrderTotal /></button>'], // renders text, as far as the scan can tell
+      ['a.vue', '<template><Button icon="pi pi-pencil" label="Edit" /></template>'],
+      ['a.vue', '<template><Button icon="pi pi-pencil" :aria-label="`Edit order ${order.number}`" /></template>'],
+      ['a.vue', `<template><Button icon="pi pi-pencil" v-tooltip.top="'Edit'" /></template>`],
+      ['a.component.html', '<p-button icon="pi pi-trash" ariaLabel="Delete order" />'],
+      ['a.component.html', '<p-button icon="pi pi-trash" [ariaLabel]="name" />'],
+      ['a.component.html', '<p-button icon="pi pi-trash" pTooltip="Delete order" />'],
+      ['a.component.html', '<button pButton icon="pi pi-trash" label="Delete"></button>'],
+      ['a.tsx', '<ActionIcon aria-label="Delete order"><IconTrash size={16} /></ActionIcon>'],
+      ['a.tsx', '<Tooltip label="Delete order"><ActionIcon><IconTrash size={16} /></ActionIcon></Tooltip>'],
+      ['a.vue', '<template><q-btn icon="delete" label="Delete" /></template>'],
+      ['a.vue', '<template><q-btn icon="delete"><q-tooltip>Delete order</q-tooltip></q-btn></template>'],
+      ['a.tsx', "import { DeleteOutlined } from '@ant-design/icons'\n<Button icon={<DeleteOutlined />} />"], // names itself too
+      ['a.tsx', '<Button icon={<i className="pi pi-trash" aria-label="Delete" />} />'],
+      ['a.tsx', '<Button icon="search" />'], // of a library the scan does not know
     ],
   },
   'click-without-keyboard': {
