@@ -32,6 +32,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `formatRelative` says "1 hour ago" for 3,599 seconds, not "60 minutes ago", and counts calendar days in the project time zone, so "yesterday" is always the previous date. It takes the time zone as its third argument, as `formatDateTime` does (#135).
 - `workingDays` counts the last day in time zones where summer time starts at midnight, such as Cairo, Beirut, Santiago and Havana (#134).
 - The board example uses theme colours, so its column titles are readable in dark mode (#137).
+- `audit.js` 0.10.0: `pagination` checks the pager of a table that draws its header as a table of its own, as Element Plus does, and Ant Design with `scroll={{ y }}` or `sticky`. It looked only at the header, which has no rows (#225).
 
 ### Docs
 
