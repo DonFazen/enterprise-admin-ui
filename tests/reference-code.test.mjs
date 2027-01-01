@@ -483,6 +483,34 @@ test('Ant Design theme: muted text and placeholders are readable in the light an
   await page.close();
 });
 
+// ------------------------------------------------------------------ libraries/element-plus.md: the styles
+
+test('Element Plus styles: readable greys in both themes, disabled text stays pale, rows with inputs fit 48px', async () => {
+  const page = await browser.newPage();
+  // The rules of element-plus 2.14 that matter here. They come last, as when a bundler loads the library's CSS after the app's.
+  const library = `
+    :root { --el-text-color-regular: #606266; --el-text-color-secondary: #909399; --el-text-color-placeholder: #a8abb2; --el-color-info-dark-2: #73767a; --el-disabled-text-color: var(--el-text-color-placeholder) }
+    html.dark { --el-text-color-regular: #cfd3dc; --el-text-color-secondary: #a3a6ad; --el-text-color-placeholder: #8d9095; --el-color-info-dark-2: #a6a9ad }
+    .el-table .el-table__cell { padding: 8px 0 }
+    .el-form-item { margin-bottom: 18px }`;
+  for (const [theme, card] of [['', '#ffffff'], ['dark', '#141414']]) {
+    await page.setContent(`<!doctype html><html class="${theme}"><style>${block('libraries/element-plus.md', '--el-text-color-placeholder:')}</style><style>${library}</style>
+      <p id="header" style="color: var(--el-text-color-secondary)">Total</p><p id="placeholder" style="color: var(--el-text-color-placeholder)">Search</p>
+      <p id="value" style="color: var(--el-text-color-regular)">Paper</p><p id="disabled" style="color: var(--el-disabled-text-color)">Save</p>
+      <div class="el-table input-rows"><div class="el-table__cell"><div class="el-form-item" style="height: 32px"></div></div></div>`);
+    const { colors, height } = await page.evaluate(() => ({
+      colors: Object.fromEntries([...document.querySelectorAll('p')].map((p) => [p.id, getComputedStyle(p).color])),
+      height: document.querySelector('.input-rows').getBoundingClientRect().height,
+    }));
+    const ratio = (id) => contrastRatio(parseCssColor(colors[id]), parseCssColor(card));
+    for (const id of ['header', 'placeholder']) assert.ok(ratio(id) >= 4.5, `${id} in the ${theme || 'light'} theme: ${ratio(id).toFixed(1)}:1`);
+    assert.ok(ratio('placeholder') < ratio('value'), 'a placeholder looks like a typed value');
+    if (!theme) assert.ok(ratio('disabled') < 3, 'disabled text looks enabled');
+    assert.equal(height, 40);
+  }
+  await page.close();
+});
+
 // ------------------------------------------------------------------ libraries/element-plus.md: the Vue list
 
 // Enough of Vue and vue-router for the script: a navigation changes route.query and runs the watchers.

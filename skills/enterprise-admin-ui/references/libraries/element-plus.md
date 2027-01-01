@@ -5,11 +5,24 @@ The props for Vue 3 with Element Plus 2. What to keep, which defaults to change 
 Element Plus is the example here: a Vue 3 kit made for desktop admin screens, with a table, pager, form and a Vietnamese locale built in. PrimeVue applies the same rules through its own props; Vuetify has its own file, `vuetify.md`. Ant Design Vue follows `ant-design.md`, but its props match antd 4 and 5, so check each one in its docs (`autoFocusButton`, not `focusable.autoFocusButton`; Alert `message`, not `title`).
 
 - `el-table`: `row-key="id"`, and `align="right"` with `class-name="tabular-nums"` on number columns (the header follows `align`). The default size gives 40px rows. The `#empty` slot shows under the header whenever `data` is empty: use it for the skeleton, the error with Retry, no results and first use. `v-loading` dims the rows during a refetch; import `vLoading` when you register components one by one.
+- Rows that hold 32px inputs, such as invoice lines: give that table `class="input-rows"` (styles below) and each `el-form-item` in it `inline-message`. Its rows are then 41px; the defaults give 49px, and 67px with `el-form-item`. Without `inline-message` the error floats over the next row. `size="small"` also lowers the rows, but it shrinks the text to 12px.
 - `el-pagination`: `layout="slot, ->, sizes, prev, pager, next"` with the range in the default slot, `:page-sizes="[25, 50, 100]"`, and one `@change(currentPage, pageSize)` handler (2.4.4+). Its Next button is named "Go to next page" ("Đến trang sau" in `vi`) and the size select reads "25/page".
 - Chips are `el-button`s named "Remove filter …": the close button of `el-tag closable` is only named "Close". Row checkboxes are named "Select this row" and the header one "Select all rows".
 - Confirm with `ElMessageBox.confirm(message, title, { confirmButtonText: 'Delete order', cancelButtonText: 'Keep order', confirmButtonType: 'danger', autofocus: false, beforeClose })`. Element Plus can autofocus only the confirm button, so turn it off: focus starts on the box, and Enter does nothing until a button has focus. `beforeClose(action, instance, done)` keeps the box open while the request runs (`instance.confirmButtonLoading = true`).
 - Forms: `<el-form label-position="top" :rules="rules" scroll-to-error>`, with `trigger: 'blur'` in each rule. Locale: `<el-config-provider :locale="vi">` with `import vi from 'element-plus/es/locale/lang/vi'`.
 - Theme for a new app: the SCSS `$colors` map (`'primary': ('base': …)`) sets the accent and derives its light shades. `--el-border-radius-base` (4px) and `--el-font-size-base` (14px) already match Foundations.
+- Element Plus's own greys are too pale to read in the light theme: 3.1:1 for column headers, 2.3:1 for placeholders. The styles below bring them to 6.1:1 and 4.6:1. They keep disabled text pale and leave the dark theme alone, where the greys already pass. An app that already has a theme keeps it: tell the user about the pale text and offer the `html:not(.dark)` rule.
+
+```css
+/* Global stylesheet, not `<style scoped>`. */
+html:not(.dark) {
+  --el-text-color-secondary: var(--el-text-color-regular);
+  --el-text-color-placeholder: var(--el-color-info-dark-2);
+  --el-disabled-text-color: #a8abb2; /* it follows the placeholder by default, and disabled buttons would look enabled */
+}
+.el-table.input-rows .el-table__cell { padding: 4px 0; }
+.el-table.input-rows .el-form-item { margin-bottom: 0; }
+```
 
 ```vue
 <script setup lang="ts">
