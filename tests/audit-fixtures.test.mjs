@@ -163,7 +163,7 @@ test('list-pager-arrows: the pagination finding names both gaps, and script text
 });
 
 test('pager fixtures are measured, not clean because nothing was found', async () => {
-  for (const file of ['list-pager-ant.html', 'list-pager-clean-fr.html', 'list-pager-mui4.html', 'list-pager-tfoot.html']) {
+  for (const file of ['list-pager-ant.html', 'list-pager-clean-fr.html', 'list-pager-mui4.html', 'list-pager-split-header-clean.html', 'list-pager-tfoot.html']) {
     const fixture = fixtures.find((f) => f.file === file);
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     try {
