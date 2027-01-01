@@ -33,6 +33,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - `workingDays` counts the last day in time zones where summer time starts at midnight, such as Cairo, Beirut, Santiago and Havana (#134).
 - The board example uses theme colours, so its column titles are readable in dark mode (#137).
 - `audit.js` 0.10.0: `pagination` checks the pager of a table that draws its header as a table of its own, as Element Plus does, and Ant Design with `scroll={{ y }}` or `sticky`. It looked only at the header, which has no rows (#225).
+- `audit.js` 0.10.0: `tabular-nums` accepts numbers in a monospace font, where every digit already has the same width (#213).
 
 ### Docs
 

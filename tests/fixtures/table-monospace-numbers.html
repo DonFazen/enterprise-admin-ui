@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Numbers in a monospace font line up without tabular-nums. The audit must report nothing. -->
+<meta name="audit-page-type" content="list">
+<meta name="audit-expect" content="">
+<title>API keys</title>
+<style>
+  body { font: 14px/20px system-ui; margin: 24px; color: #0f172a; }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { height: 40px; padding: 0 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+  .num { text-align: right; }
+  .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: normal; }
+</style>
+</head>
+<body>
+<h1>API usage</h1>
+<table>
+  <thead><tr><th>Key</th><th>Owner</th><th class="num">Requests</th></tr></thead>
+  <tbody>
+    <tr><td>Billing sync</td><td>Finance</td><td class="num mono">1,250,000</td></tr>
+    <tr><td>Warehouse app</td><td>Logistics</td><td class="num mono">820</td></tr>
+  </tbody>
+</table>
+</body>
+</html>
