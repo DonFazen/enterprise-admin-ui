@@ -928,7 +928,7 @@
     for (const { cell, digits } of numbers) {
       total++;
       const s = ctx.style(digits.node.parentElement);
-      if (/tabular-nums/.test(s.fontVariantNumeric) || /tnum/.test(s.fontFeatureSettings)) continue;
+      if (/tabular-nums/.test(s.fontVariantNumeric) || /tnum/.test(s.fontFeatureSettings) || isMono(familyOf(s))) continue;
       nonTabular++;
       report(ctx, 'tabular-nums', 'error', tabMsg, cell, s.fontVariantNumeric, 'tabular-nums');
     }
